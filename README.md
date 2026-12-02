@@ -78,9 +78,6 @@ instacart_duckdb:
       type: duckdb
       path: 'instacart.duckdb'
       threads: 4
-      settings:
-        memory_limit: '8GB'
-        preserve_insertion_order: false
 ```
 
 ### 5. Build the Warehouse & Run Tests
