@@ -8,6 +8,8 @@ The **DuckDB** using **dbt**, transforms raw normalized CSVs into a dimensional 
 Second ELT Pipeline (Bigquery + dbt):
 The **Bigquery** using **dbt**, transforms raw normalized CSVs into a dimensional **Star Schema**, validates data quality with automated tests, and serves an interactive **Streamlit** dashboard.
 
+---
+
 Challenges & Limitations:
 During the implementation phase, we evaluated Meltano for orchestrating our ELT pipeline. However, we encountered pipeline failures caused by network instability and connection timeouts during long-running data extraction tasks. This highlighted the importance of fault tolerance and state management in data engineering workflows.
 
@@ -55,3 +57,9 @@ Download the public [Instacart Market Basket Analysis dataset](https://kaggle.co
 * **Churn Prevention:** Track reorder window distributions (`days_since_prior_order`) to identify optimal push-notification triggers.
 * **Checkout Upsell Opportunities:** Compare average add-to-cart sequence against reorder rates across aisles to separate early-cart staples from late-cart impulse buys.
 
+
+
+---
+
+Reflection / Evaluation:
+Testing Meltano revealed practical challenges with real-world data pipelines, specifically how transient network interruptions and API timeouts can break data ingestion. Troubleshooting these failures deepened my understanding of incremental state bookmarks and retry mechanisms in modern ELT tools.
