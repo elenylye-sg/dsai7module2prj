@@ -1,3 +1,6 @@
+
+# ELT Pipeline & Analytics Dashboard (DuckDB + dbt) #
+
 ## 🏗️ Data Architecture
 
 This project follows a two-layer dbt transformation workflow:
