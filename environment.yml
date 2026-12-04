@@ -1,0 +1,26 @@
+name: instacart-dbt
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - great-expectations=1.8.0
+  - ipykernel=7.1.0
+  - python=3.11
+  - matplotlib=3.10
+  - pandas=2.3
+  - requests=2.32
+  - streamlit>=1.36.0
+  - plotly>=5.22.0
+  - duckdb>=1.0.0
+  - python-dotenv=1.2.1
+  - pip
+  - pip:
+      - dbt-core>=1.11.11
+      - dbt-bigquery>=1.10.3
+      - dbt-duckdb>=1.11.1
+      - meltano==4.0.8
+      - google-cloud-bigquery
+      - google-cloud-bigquery-storage
+      - db-dtypes
+      - pandas-gbq
+
