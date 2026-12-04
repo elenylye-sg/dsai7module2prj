@@ -17,17 +17,17 @@ This project follows a two-layer dbt transformation workflow:
 ## 📂 Repository Structure
 
 ```text
-instacart_duckdb/
-├── data/                   # Raw CSV files (ignored by Git)
-├── models/
-│   ├── staging/            # 1:1 raw-to-staged models & schema tests
-│   ├── marts/              # Star schema dimensions, facts & schema tests
-│   └── sources.yml         # DuckDB read_csv external source definitions
-├── app.py                  # Interactive Streamlit + Plotly dashboard
-├── dbt_project.yml         # dbt project configuration
 ├── environment.yml         # Conda environment specification
 ├── requirements.txt        # Python pip dependencies
-└── README.md
+├── instacart_duckdb/
+    ├── data/                   # Raw CSV files (ignored by Git)
+    ├── models/
+    │   ├── staging/            # 1:1 raw-to-staged models & schema tests
+    │   ├── marts/              # Star schema dimensions, facts & schema tests
+    │   └── sources.yml         # DuckDB read_csv external source definitions
+    ├── app.py                  # Interactive Streamlit + Plotly dashboard
+    ├── dbt_project.yml         # dbt project configuration
+    └── README.md
 ```
 
 ---
