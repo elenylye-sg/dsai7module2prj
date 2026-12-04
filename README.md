@@ -3,9 +3,11 @@
 An end-to-end data engineering and analytics project that ingests **32.4+ million rows** of Instacart grocery order data.  There are two sets of ELT pipeline being explored.
 
 First ELT Pipeline (DuckDB + dbt):
+
 The **DuckDB** using **dbt**, transforms raw normalized CSVs into a dimensional **Star Schema**, validates data quality with automated tests, and serves an interactive **Streamlit** dashboard.
 
 Second ELT Pipeline (Bigquery + dbt):
+
 The **Bigquery** using **dbt**, transforms raw normalized CSVs into a dimensional **Star Schema**, validates data quality with automated tests, and serves an interactive **Streamlit** dashboard.
 
 ---
@@ -17,8 +19,14 @@ During the implementation phase, we evaluated Meltano for orchestrating our ELT 
 
 ### 1. Set Up the Python Environment
 Choose either **Conda** or **pip** to
-(1) install `dbt-core`, `dbt-duckdb`, `duckdb`, `streamlit`, and `plotly`:
-(2) install `dbt-core`, `dbt-duckdb`, `duckdb`, `streamlit`, and `plotly`:
+
+(1) install `dbt-core`, `dbt-duckdb` and `duckdb` 
+
+(2) install `dbt-bigquery`, `google-cloud-bigquery-storage`, `google-cloud-bigquery`, `db-dtypes`, and `pandas-gbq`
+
+(3) install `streamlit`, and `plotly`
+
+[environment](./environment.yml)
 
 * **Using Conda:**
   ```bash
