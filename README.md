@@ -40,7 +40,8 @@ Choose either **Conda** or **pip** to
 Download the public [Instacart Market Basket Analysis dataset](https://kaggle.com) and place the five CSV files inside a `data/` folder in the project root:
 * `data/aisles.csv`
 * `data/departments.csv`
-* `data/order_products.csv` *(combine `prior` and `train` or rename `order_products__prior.csv`)*
+* `data/order_products__prior.csv`
+* `data/order_products__train.csv`
 * `data/orders.csv`
 * `data/products.csv`
 
