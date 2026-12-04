@@ -39,17 +39,17 @@ bq load --source_format=CSV --autodetect --skip_leading_rows=1 \
 ```text
 environment.yml         # Conda environment specification
 requirements.txt        # Python pip dependencies
-├── instacart-elt-pipeline
-    └── instacart_bq/
-        ├── data/                   # Raw CSV files (ignored by Git)
-        ├── models/
-        │   ├── staging/            # 1:1 raw-to-staged models & schema tests
-        │   ├── marts/              # Star schema dimensions, facts & schema tests
-        |   └── sources.yml         # BigQuery raw dataset source definitions
-        ├── app.py                  # Interactive Streamlit + Plotly dashboard
-        ├── dbt_project.yml         # dbt project configuration
-        ├── profiles.yml            # dbt profiles configuration
-        └── README.md
+instacart-elt-pipeline/
+  └── instacart_bq/
+      ├── data/                   # Raw CSV files (ignored by Git)
+      ├── models/
+      │   ├── staging/            # 1:1 raw-to-staged models & schema tests
+      │   ├── marts/              # Star schema dimensions, facts & schema tests
+      |   └── sources.yml         # BigQuery raw dataset source definitions
+      ├── app.py                  # Interactive Streamlit + Plotly dashboard
+      ├── dbt_project.yml         # dbt project configuration
+      ├── profiles.yml            # dbt profiles configuration
+      └── README.md
 ```
 
 ---
@@ -74,7 +74,7 @@ instacart_bq:
       method: oauth
       project: "{{ env_var('GCP_PROJECT_ID') }}"
       dataset: instacart_analytics
-      location: US # Match the location of raw_instacart
+      location: US # Match the location of instacart_raw
       priority: interactive
       threads: 4
       timeout_seconds: 300

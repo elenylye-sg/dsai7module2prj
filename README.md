@@ -15,6 +15,20 @@ The **Bigquery** using **dbt**, transforms raw normalized CSVs into a dimensiona
 Challenges & Limitations:
 During the implementation phase, we evaluated Meltano for orchestrating our ELT pipeline. However, we encountered pipeline failures caused by network instability and connection timeouts during long-running data extraction tasks. This highlighted the importance of fault tolerance and state management in data engineering workflows.
 
+```
+meltano init meltano_bq
+cd meltano_bq
+meltano add tap-csv
+meltano add target-bigquery
+
+# Test configurations
+meltano config test tap-csv
+meltano config test target-bigquery
+
+# Run the EL pipeline
+meltano run tap-csv target-bigquery
+```
+
 ---
 
 ### 1. Set Up the Python Environment

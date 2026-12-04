@@ -17,17 +17,19 @@ This project follows a two-layer dbt transformation workflow:
 ## 📂 Repository Structure
 
 ```text
-├── environment.yml         # Conda environment specification
-├── requirements.txt        # Python pip dependencies
-├── instacart_duckdb/
-    ├── data/                   # Raw CSV files (ignored by Git)
-    ├── models/
-    │   ├── staging/            # 1:1 raw-to-staged models & schema tests
-    │   ├── marts/              # Star schema dimensions, facts & schema tests
-    │   └── sources.yml         # DuckDB read_csv external source definitions
-    ├── app.py                  # Interactive Streamlit + Plotly dashboard
-    ├── dbt_project.yml         # dbt project configuration
-    └── README.md
+environment.yml         # Conda environment specification
+requirements.txt        # Python pip dependencies
+instacart-elt-pipeline/
+  └── instacart_duckdb/
+      ├── data/                   # Raw CSV files (ignored by Git)
+      ├── models/
+      │   ├── staging/            # 1:1 raw-to-staged models & schema tests
+      │   ├── marts/              # Star schema dimensions, facts & schema tests
+      │   └── sources.yml         # DuckDB read_csv external source definitions
+      ├── app_dubkdb.py                  # Interactive Streamlit + Plotly dashboard
+      ├── dbt_project.yml         # dbt project configuration
+      ├── profiles.yml            # dbt profiles configuration
+      └── README.md
 ```
 
 ---
@@ -69,5 +71,5 @@ dbt docs generate && dbt docs serve
 Once `instacart.duckdb` is built, start the Streamlit web app:
 
 ```bash
-streamlit run app.py
+streamlit run app_duckdb.py
 ```
