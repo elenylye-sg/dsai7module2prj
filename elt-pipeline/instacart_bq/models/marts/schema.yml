@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  # ---------------------------------------------------------------------------
+  # 1. DIMENSION: Products
+  # ---------------------------------------------------------------------------
+  - name: dim_products
+    description: "Product dimension table flattened with aisle and department attributes."
+    data_tests:
+      # Schema-level test: Protects against unexpected columns during upstream refactoring
+      - dbt_expectations.expect_table_columns_to_contain_set:
+          arguments:      
+            column_list: ["product_id", "product_name", "aisle_id", "aisle_name", "department_id", "department_name"]
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  # ---------------------------------------------------------------------------
+  # 2. FACT: Orders
+  # ---------------------------------------------------------------------------
+  - name: fct_orders
+    description: "Order-level fact table containing basket size metrics and order timing attributes."
+    data_tests:
+      # Volumetric validation: Ensure your staging union and filter didn't drop all your orders
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:      
+            min_value: 3000000
+            max_value: 4500000
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      
+      - name: order_hour_of_day
+        data_tests:
+          - not_null
+          # Clean range validation replacing the massive, rigid accepted_values list
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:      
+                min_value: 0
+                max_value: 23
+
+      - name: basket_size
+        data_tests:
+          - not_null
+          # An order must have at least 0 items (0 for 'test' eval set, >=1 for others)
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:      
+                min_value: 0
+              max_value: 150 # Sanitizes outliers (e.g. corrupt orders with 500+ items)
+
+      - name: reorder_ratio_pct
+        data_tests:
+          - not_null
+          # Ensures percentages are always math-compliant
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:      
+                min_value: 0.0
+                max_value: 100.0
+
+  # ---------------------------------------------------------------------------
+  # 3. FACT: Order Products
+  # ---------------------------------------------------------------------------
+  - name: fct_order_products
+    description: "Line-item fact table tracking every product ordered."
+    data_tests:
+      # Composite Key Check: Replacing standard dbt_utils with dbt_expectations
+      - dbt_expectations.expect_compound_columns_to_be_unique:
+          arguments:      
+            column_list: ["order_id", "product_id"]
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:      
+                to: ref('fct_orders')
+                field: order_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:      
+                to: ref('dim_products')
+                field: product_id
+      - name: is_reordered
+        data_tests:
+          - not_null
+          # Ensures types are cleanly evaluated in BigQuery
+          - dbt_expectations.expect_column_values_to_be_of_type:
+              arguments:      
+                column_type: boolean
