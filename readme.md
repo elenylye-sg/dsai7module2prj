@@ -79,11 +79,3 @@ meltano run tap-csv target-bigquery
 ```
 
 ---
-
-## 📊 Dashboard Highlights
-* **Customer Segmentation:** Dynamically filter all KPIs and charts by `Power Shopper` (20+ orders), `Regular` (5–19 orders), and `Casual` (<5 orders).
-* **Operations Capacity:** Analyze order volume by day of the week to optimize shopper and delivery staffing.
-* **Churn Prevention:** Track reorder window distributions (`days_since_prior_order`) to identify optimal push-notification triggers.
-* **Checkout Upsell Opportunities:** Compare average add-to-cart sequence against reorder rates across aisles to separate early-cart staples from late-cart impulse buys.
-
----
