@@ -51,11 +51,11 @@ Download the public [Instacart Market Basket Analysis dataset](https://kaggle.co
 
 ---
 
-[DuckDB_dbt](./duckdb_dbt.md)
+<!---[DuckDB_dbt](./duckdb_dbt.md)
 
 ---
 
-[Bigquery_dbt](./bigquery_dbt.md)
+[Bigquery_dbt](./bigquery_dbt.md)-->
 
 ---
 
