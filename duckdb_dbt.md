@@ -27,6 +27,7 @@ elt-pipeline/
       ├── app_dubkdb.py                  # Interactive Streamlit + Plotly dashboard
       ├── dbt_project.yml         # dbt project configuration
       ├── profiles.yml            # dbt profiles configuration
+      ├── packages.yml            # dbt packages configuration
       └── README.md
 ```
 
