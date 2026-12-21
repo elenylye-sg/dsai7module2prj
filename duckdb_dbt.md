@@ -17,7 +17,6 @@ This project follows a two-layer dbt transformation workflow:
 ## 📂 Repository Structure
 
 ```text
-requirements.txt        # Python pip dependencies
 environment.yml         # Conda environment specification
 elt-pipeline/
   └── instacart_duckdb/
