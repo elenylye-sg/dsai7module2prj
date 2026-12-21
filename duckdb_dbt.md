@@ -82,3 +82,5 @@ Once `instacart.duckdb` is built, start the Streamlit web app:
 ```bash
 streamlit run app_duckdb.py
 ```
+
+![dashboard](./assets/dashboard.jpg)
