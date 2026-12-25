@@ -96,7 +96,7 @@ packages:
     version: [">=0.10.0", "<0.11.0"]
 ```
 
-### 4. Build the Warehouse & Run Tests
+### 4. Create instacart_analystics
 Create instacart_analytics datasets in Bigquery.
 
 ### 5. Build the Warehouse & Run Tests
