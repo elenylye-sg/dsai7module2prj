@@ -14,16 +14,16 @@ This project follows a two-layer dbt transformation workflow:
 
 ## Note: raw_instacart
 
-# 1. Compress all your Instacart CSV files locally (keeps original .csv files)
+1. Compress all your Instacart CSV files locally (keeps original .csv files)
 ```
 gzip -k *.csv
 ```
-# 2. Load the 32M-row file into BigQuery (BigQuery auto-unzips .gz files)
+2. Load the 32M-row file into BigQuery (BigQuery auto-unzips .gz files)
 ```
 bq load --source_format=CSV --autodetect --skip_leading_rows=1 \
   raw_instacart.order_products_prior ./order_products__prior.csv.gz
 ```
-# 3. Load the remaining smaller Instacart CSVs
+3. Load the remaining smaller Instacart CSVs
 ```
 bq load --source_format=CSV --autodetect --skip_leading_rows=1 \
   raw_instacart.orders ./orders.csv.gz
