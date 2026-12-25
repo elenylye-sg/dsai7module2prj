@@ -110,12 +110,3 @@ dbt deps
 ```bash
 dbt build
 ```
-
-### 5. Launch the Analytics Dashboard
-Once `instacart_analytics` is being populated with tables, start the Streamlit web app:
-
-```bash
-streamlit run app.py
-```
-
-![dashboard](./assets/dashboard.jpg)
